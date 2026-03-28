@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct LivviApp: App {
+    private let container = DependencyContainer.shared
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environment(container.appState)
         }
     }
 }

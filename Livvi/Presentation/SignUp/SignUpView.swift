@@ -1,5 +1,5 @@
 //
-//  ContentView.swift
+//  SignUp.swift
 //  Livvi
 //
 //  Created by Pedro Pessoa Ramos on 28/03/26.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct SignUpView: View {
     var body: some View {
         VStack {
             Image(systemName: "globe")
@@ -20,5 +20,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    SignUpView()
 }
