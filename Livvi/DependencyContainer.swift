@@ -9,6 +9,10 @@
 final class DependencyContainer {
     static let shared = DependencyContainer()
     private init() {}
-    
+
     let appState = AppState()
+
+    func makeSignUpViewModel() -> SignUpViewModel {
+        SignUpViewModel()
+    }
 }

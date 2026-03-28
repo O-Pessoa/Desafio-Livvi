@@ -41,6 +41,8 @@ Clean Architecture com MVVM na camada de Presentation, dividida em três camadas
 Livvi/
 ├── LivviApp.swift                        # Entry point do app
 ├── DependencyContainer.swift             # Injeção de dependências
+├── AppState.swift                        # Estado global (sessão do usuário)
+├── Localizable.xcstrings                 # String Catalog (pt-BR e en-US)
 ├── Presentation/
 │   ├── Navigation/
 │   │   ├── RootView.swift               # View raiz / roteamento
@@ -52,6 +54,8 @@ Livvi/
 │   └── Shared/
 │       ├── Components/                  # Componentes reutilizáveis
 │       └── Styles/                      # Design system (cores, fontes, etc.)
+├── Extensions/
+│   └── View.swift                       # Extensões para View
 ├── Domain/
 │   ├── Entities/                        # Modelos de domínio
 │   ├── Repositories/                    # Protocolos de repositório
@@ -101,6 +105,13 @@ LivviUITests/                            # Testes de UI (XCTest)
 - Nomenclatura: `test_quandoCondicao_entaoResultadoEsperado()`
 - UITests apenas para fluxos críticos de navegação
 
+## Internacionalização (i18n)
+
+- O app usa **String Catalog** (`Localizable.xcstrings`) com idiomas **en** (source) e **pt-BR**
+- Todas as strings visíveis ao usuário devem ser localizadas usando `String(localized: "chave")` em código Swift ou `Text("chave")` em SwiftUI (que resolve automaticamente)
+- Chaves seguem o padrão `feature.campo` (ex: `signup.firstName`, `signup.button`)
+- Ao adicionar novas strings, incluir traduções para ambos os idiomas no `Localizable.xcstrings`
+
 ## Notas para o Claude Code
 
 - **Nunca** importar `UIKit`, `SwiftData` ou qualquer framework externo na camada `Domain`
@@ -114,3 +125,4 @@ LivviUITests/                            # Testes de UI (XCTest)
 - Usar `async/await` e structured concurrency — evitar `DispatchQueue` e `Combine` salvo casos específicos
 - Evitar force unwrap (`!`) — tratar erros explicitamente com `throws` ou `Result`
 - Perguntar antes de adicionar novas dependências SPM
+- Ao adicionar texto visível ao usuário, sempre localizar em `Localizable.xcstrings` com traduções en e pt-BR
