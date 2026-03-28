@@ -14,6 +14,7 @@ struct FieldError: Sendable {
 
 enum APIError: Error {
     case emailAlreadyExists(description: String)
+    case invalidCredentials(description: String)
     case validationError(description: String, fieldErrors: [FieldError])
     case networkError(Error)
     case unknown(statusCode: Int)

@@ -12,11 +12,13 @@ struct RootView: View {
 
     var body: some View {
         NavigationStack(path: $router.path) {
-            SignUpView(viewModel: container.makeSignUpViewModel())
+            SignInView(viewModel: container.makeSignInViewModel())
             .navigationDestination(for: AppRoute.self) { route in
                 switch route {
                 case .SignUp:
                     SignUpView(viewModel: container.makeSignUpViewModel())
+                case .SignIn:
+                    SignInView(viewModel: container.makeSignInViewModel())
                 }
             }
         }

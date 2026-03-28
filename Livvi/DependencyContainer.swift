@@ -30,9 +30,17 @@ final class DependencyContainer {
         repository: userRepository
     )
 
+    private lazy var signInUseCase: SignInUseCaseProtocol = SignInUseCase(
+        repository: userRepository
+    )
+
     // MARK: - ViewModels
 
     func makeSignUpViewModel() -> SignUpViewModel {
         SignUpViewModel(signUpUseCase: signUpUseCase)
+    }
+
+    func makeSignInViewModel() -> SignInViewModel {
+        SignInViewModel(signInUseCase: signInUseCase, appState: appState)
     }
 }

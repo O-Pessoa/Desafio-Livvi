@@ -10,6 +10,8 @@ enum APIErrorMapper {
         switch dto.code {
         case "EMAIL_ALREADY_EXISTS":
             return .emailAlreadyExists(description: dto.description)
+        case "INVALID_CREDENTIALS":
+            return .invalidCredentials(description: dto.description)
         case "VALIDATION_ERROR":
             let fieldErrors = dto.fieldErrors.map {
                 FieldError(field: $0.field, message: $0.message)

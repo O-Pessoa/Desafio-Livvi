@@ -12,4 +12,9 @@ protocol UserRepositoryProtocol: Sendable {
         email: String,
         password: String
     ) async throws -> User
+
+    func signIn(
+        email: String,
+        password: String
+    ) async throws -> String
 }

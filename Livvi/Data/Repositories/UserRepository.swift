@@ -9,6 +9,7 @@ import Foundation
 
 struct UserRepository: UserRepositoryProtocol {
     private let httpClient: HTTPClientProtocol
+    private let basePath = "users"
 
     init(httpClient: HTTPClientProtocol) {
         self.httpClient = httpClient
@@ -20,7 +21,7 @@ struct UserRepository: UserRepositoryProtocol {
         email: String,
         password: String
     ) async throws -> User {
-        let url = APIConfig.baseURL.appending(path: "users/signup")
+        let url = APIConfig.baseURL.appending(path: "\(basePath)/signup")
 
         let requestDTO = SignUpRequestDTO(
             firstName: firstName,
@@ -36,5 +37,25 @@ struct UserRepository: UserRepositoryProtocol {
         )
 
         return UserMapper.toDomain(responseDTO)
+    }
+
+    func signIn(
+        email: String,
+        password: String
+    ) async throws -> String {
+        let url = APIConfig.baseURL.appending(path: "\(basePath)/signin")
+
+        let requestDTO = SignInRequestDTO(
+            email: email,
+            password: password
+        )
+
+        let responseDTO: SignInResponseDTO = try await httpClient.request(
+            url: url,
+            method: .post,
+            body: requestDTO
+        )
+
+        return responseDTO.token
     }
 }

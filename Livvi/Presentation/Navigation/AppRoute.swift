@@ -8,6 +8,7 @@ import SwiftUI
 
 enum AppRoute: Hashable {
     case SignUp
+    case SignIn
 }
 
 @Observable

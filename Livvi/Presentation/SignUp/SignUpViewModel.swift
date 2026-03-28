@@ -65,7 +65,7 @@ final class SignUpViewModel {
                     message: String(localized: "signup.error.network"),
                     duration: toastDuration
                 )
-            case .unknown:
+            default:
                 toast = ToastMessage(
                     type: .error,
                     message: String(localized: "signup.error.unknown"),
