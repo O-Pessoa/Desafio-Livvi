@@ -9,6 +9,7 @@ import SwiftUI
 enum AppRoute: Hashable {
     case SignUp
     case SignIn
+    case DoorsList
 }
 
 @Observable
@@ -29,7 +30,7 @@ final class AppRouter {
         path.removeLast(path.count)
     }
     
-    func replace(route: AppRoute) {
+    func replace(_ route: AppRoute) {
         if !path.isEmpty {
             path.removeLast()
         }

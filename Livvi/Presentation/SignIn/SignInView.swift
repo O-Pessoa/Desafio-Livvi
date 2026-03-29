@@ -61,6 +61,11 @@ struct SignInView: View {
             .frame(maxWidth: .infinity)
             .disabled(viewModel.isLoading)
 
+            Button(String(localized: "signin.signUpButton")) {
+                router.push(.SignUp)
+            }
+            .tint(.textPrimary)
+
             Spacer()
         }
         .padding(.horizontal)

@@ -11,17 +11,11 @@ struct RootView: View {
     private let container = DependencyContainer.shared
 
     var body: some View {
-        NavigationStack(path: $router.path) {
-            SignInView(viewModel: container.makeSignInViewModel())
-            .navigationDestination(for: AppRoute.self) { route in
-                switch route {
-                case .SignUp:
-                    SignUpView(viewModel: container.makeSignUpViewModel())
-                case .SignIn:
-                    SignInView(viewModel: container.makeSignInViewModel())
-                }
-            }
+        if container.appState.isAuthenticated {
+            MainStackView(router: $router)
+                .environment(router)
+        } else {
+            AuthStackView()
         }
-        .environment(router)
     }
 }

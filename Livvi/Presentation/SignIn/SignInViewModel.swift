@@ -32,11 +32,6 @@ final class SignInViewModel {
                 password: password
             )
             appState.setSession(UserSession(email: email, accessToken: token))
-            toast = ToastMessage(
-                type: .success,
-                message: String(localized: "signin.success"),
-                duration: toastDuration
-            )
         } catch let error as APIError {
             switch error {
             case .invalidCredentials:
