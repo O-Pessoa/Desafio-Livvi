@@ -6,16 +6,20 @@
 //
 import SwiftUI
 
-enum AppRoute: Hashable {
+enum AppRoute: Hashable, Identifiable {
     case SignUp
     case SignIn
     case DoorsList
+    
+    var id: Self { self }
 }
 
 @Observable
 @MainActor
 final class AppRouter {
     var path = NavigationPath()
+    var sheet: AppRoute?
+    var fullScreenCover: AppRoute?
 
     func push(_ route: AppRoute) {
         path.append(route)
@@ -35,5 +39,18 @@ final class AppRouter {
             path.removeLast()
         }
         path.append(route)
+    }
+    
+    func present(sheet route: AppRoute) {
+        sheet = route
+    }
+
+    func present(fullScreenCover route: AppRoute) {
+        fullScreenCover = route
+    }
+    
+    func dismiss() {
+        sheet = nil
+        fullScreenCover = nil
     }
 }

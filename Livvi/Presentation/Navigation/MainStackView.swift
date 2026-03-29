@@ -20,6 +20,12 @@ struct MainStackView: View {
                         EmptyView()
                     }
                 }
+                .sheet(item: $router.sheet) { route in
+                    // views de sheet
+                }
+                .fullScreenCover(item: $router.fullScreenCover) { route in
+                    // views de fullScreenCover
+                }
         }
     }
 }
