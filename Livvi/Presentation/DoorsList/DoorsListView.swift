@@ -8,11 +8,63 @@
 import SwiftUI
 
 struct DoorsListView: View {
+    @State private var viewModel: DoorsListViewModel
+
+    init(viewModel: DoorsListViewModel) {
+        _viewModel = State(initialValue: viewModel)
+    }
+
     var body: some View {
-        Text("DoorsListView")
+        ScrollView {
+            LazyVStack(spacing: 12) {
+                ForEach(viewModel.doors, id: \.id) { door in
+                    DoorCardView(door: door)
+                        .onAppear {
+                            Task {
+                                await viewModel.loadMoreDoorsIfNeeded(currentDoor: door)
+                            }
+                        }
+                }
+
+                if viewModel.isLoading {
+                    ProgressView()
+                        .padding()
+                }
+            }
+            .padding(.horizontal)
+        }
+        .toPage()
+        .navigationTitle(String(localized: "doorsList.header"))
+        .toast($viewModel.toast)
+        .task {
+            await viewModel.loadInitialDoors()
+        }
+    }
+}
+
+private struct PreviewFetchDoorsUseCase: FetchDoorsUseCaseProtocol {
+    func execute(page: Int, size: Int) async throws -> PaginatedResult<Door> {
+        PaginatedResult(
+            content: [
+                Door(id: 1, serial: "ABC123", lockMac: "AA:BB:CC", name: "Main Door", address: "123 Street", latitude: -23.5, longitude: -46.6, battery: 87),
+                Door(id: 2, serial: "DEF456", lockMac: "DD:EE:FF", name: "Back Door", address: "456 Avenue", latitude: -23.5, longitude: -46.6, battery: 45),
+                Door(id: 3, serial: "GHI789", lockMac: "11:22:33", name: "Garage", address: "789 Boulevard", latitude: -23.5, longitude: -46.6, battery: 12),
+            ],
+            page: 0,
+            size: 20,
+            totalElements: 3,
+            totalPages: 1,
+            last: true
+        )
     }
 }
 
 #Preview {
-    DoorsListView()
+    NavigationStack {
+        DoorsListView(
+            viewModel: DoorsListViewModel(
+                fetchDoorsUseCase: PreviewFetchDoorsUseCase()
+            )
+        )
+    }
 }

@@ -26,15 +26,18 @@ struct HTTPClient: HTTPClientProtocol {
     private let session: URLSession
     private let decoder: JSONDecoder
     private let encoder: JSONEncoder
+    private let tokenProvider: @MainActor @Sendable () -> String?
 
     init(
         session: URLSession = .shared,
         decoder: JSONDecoder = JSONDecoder(),
-        encoder: JSONEncoder = JSONEncoder()
+        encoder: JSONEncoder = JSONEncoder(),
+        tokenProvider: @escaping @MainActor @Sendable () -> String? = { nil }
     ) {
         self.session = session
         self.decoder = decoder
         self.encoder = encoder
+        self.tokenProvider = tokenProvider
     }
 
     func request<Request: Encodable, Response: Decodable>(
@@ -45,6 +48,10 @@ struct HTTPClient: HTTPClientProtocol {
         var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = method.rawValue
         urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+        if let token = await MainActor.run(body: tokenProvider) {
+            urlRequest.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        }
 
         if let body {
             urlRequest.httpBody = try encoder.encode(body)

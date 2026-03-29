@@ -16,11 +16,17 @@ final class DependencyContainer {
 
     // MARK: - Network
 
-    private lazy var httpClient: HTTPClientProtocol = HTTPClient()
+    private lazy var httpClient: HTTPClientProtocol = HTTPClient(
+        tokenProvider: { [appState] in appState.session?.accessToken }
+    )
 
     // MARK: - Repositories
 
     private lazy var userRepository: UserRepositoryProtocol = UserRepository(
+        httpClient: httpClient
+    )
+
+    private lazy var doorRepository: DoorRepositoryProtocol = DoorRepository(
         httpClient: httpClient
     )
 
@@ -34,6 +40,10 @@ final class DependencyContainer {
         repository: userRepository
     )
 
+    private lazy var fetchDoorsUseCase: FetchDoorsUseCaseProtocol = FetchDoorsUseCase(
+        repository: doorRepository
+    )
+
     // MARK: - ViewModels
 
     func makeSignUpViewModel() -> SignUpViewModel {
@@ -42,5 +52,9 @@ final class DependencyContainer {
 
     func makeSignInViewModel() -> SignInViewModel {
         SignInViewModel(signInUseCase: signInUseCase, appState: appState)
+    }
+
+    func makeDoorsListViewModel() -> DoorsListViewModel {
+        DoorsListViewModel(fetchDoorsUseCase: fetchDoorsUseCase)
     }
 }
