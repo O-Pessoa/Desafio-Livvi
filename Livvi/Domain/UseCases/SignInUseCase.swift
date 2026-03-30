@@ -8,13 +8,28 @@ protocol SignInUseCaseProtocol: Sendable {
 }
 
 struct SignInUseCase: SignInUseCaseProtocol {
-    private let repository: UserRepositoryProtocol
+    private let userRepository: UserRepositoryProtocol
+    private let userSessionRepository: UserSessionRepositoryProtocol
+    private let appState: AppStateProtocol
 
-    init(repository: UserRepositoryProtocol) {
-        self.repository = repository
+    init(
+        userRepository: UserRepositoryProtocol,
+        userSessionRepository: UserSessionRepositoryProtocol,
+        appState: AppStateProtocol,
+    ) {
+        self.userRepository = userRepository
+        self.userSessionRepository = userSessionRepository
+        self.appState = appState
     }
 
     func execute(email: String, password: String) async throws -> String {
-        try await repository.signIn(email: email, password: password)
+        let token = try await userRepository.signIn(email: email, password: password)
+        let userSession = UserSession(
+            email: email,
+            accessToken: token
+        )
+        appState.setSession(userSession)
+        userSessionRepository.save(session: userSession)
+        return token
     }
 }

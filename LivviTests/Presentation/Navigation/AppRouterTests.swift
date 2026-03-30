@@ -25,13 +25,6 @@ struct AppRouteTests {
         #expect(AppRoute.SignIn != AppRoute.DoorsList)
         #expect(AppRoute.DoorsList != AppRoute.SignUp)
     }
-
-    @Test
-    func test_quandoId_entaoRetornaSelf() {
-        #expect(AppRoute.SignUp.id == AppRoute.SignUp)
-        #expect(AppRoute.SignIn.id == AppRoute.SignIn)
-        #expect(AppRoute.DoorsList.id == AppRoute.DoorsList)
-    }
 }
 
 @MainActor

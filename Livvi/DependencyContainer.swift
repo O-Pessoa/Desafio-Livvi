@@ -13,6 +13,7 @@ final class DependencyContainer {
     private init() {}
 
     let appState = AppState()
+    let keychain = Keychain.shared
 
     // MARK: - Network
 
@@ -29,6 +30,11 @@ final class DependencyContainer {
     private lazy var doorRepository: DoorRepositoryProtocol = DoorRepository(
         httpClient: httpClient
     )
+    
+    private lazy var userSessionRepository: UserSessionRepositoryProtocol = UserSessionRepository(
+        keychain: keychain
+    )
+        
 
     // MARK: - Use Cases
 
@@ -37,7 +43,9 @@ final class DependencyContainer {
     )
 
     private lazy var signInUseCase: SignInUseCaseProtocol = SignInUseCase(
-        repository: userRepository
+        userRepository: userRepository,
+        userSessionRepository: userSessionRepository,
+        appState: appState
     )
 
     private lazy var fetchDoorsUseCase: FetchDoorsUseCaseProtocol = FetchDoorsUseCase(
@@ -47,6 +55,11 @@ final class DependencyContainer {
     private lazy var findDoorsUseCase: FindDoorsUseCaseProtocol = FindDoorsUseCase(
         repository: doorRepository
     )
+    
+    private lazy var fetchUserSessionUseCase: FetchUserSessionUseCaseProtocol = FetchUserSessionUseCase(
+        repository: userSessionRepository,
+        appState: appState
+    )
 
     // MARK: - ViewModels
 
@@ -55,7 +68,10 @@ final class DependencyContainer {
     }
 
     func makeSignInViewModel() -> SignInViewModel {
-        SignInViewModel(signInUseCase: signInUseCase, appState: appState)
+        SignInViewModel(
+            signInUseCase: signInUseCase,
+            fetchUserSessionUseCase: fetchUserSessionUseCase
+        )
     }
 
     func makeDoorsListViewModel() -> DoorsListViewModel {

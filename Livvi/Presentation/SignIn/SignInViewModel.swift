@@ -14,11 +14,15 @@ final class SignInViewModel {
     var toast: ToastMessage?
 
     private let signInUseCase: SignInUseCaseProtocol
-    private let appState: AppState
+    private let fetchUserSessionUseCase: FetchUserSessionUseCaseProtocol
 
-    init(signInUseCase: SignInUseCaseProtocol, appState: AppState) {
+    init(signInUseCase: SignInUseCaseProtocol, fetchUserSessionUseCase: FetchUserSessionUseCaseProtocol) {
         self.signInUseCase = signInUseCase
-        self.appState = appState
+        self.fetchUserSessionUseCase = fetchUserSessionUseCase
+    }
+    
+    func onAppear() {
+        _ = fetchUserSessionUseCase.execute()
     }
 
     func submit() async {
@@ -27,11 +31,10 @@ final class SignInViewModel {
         let toastDuration = 2.5
 
         do {
-            let token = try await signInUseCase.execute(
+            _ = try await signInUseCase.execute(
                 email: email,
                 password: password
             )
-            appState.setSession(UserSession(email: email, accessToken: token))
         } catch let error as APIError {
             switch error {
             case .invalidCredentials:

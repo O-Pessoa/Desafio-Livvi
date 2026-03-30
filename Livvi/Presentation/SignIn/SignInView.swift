@@ -71,6 +71,9 @@ struct SignInView: View {
         .padding(.horizontal)
         .toPage()
         .toast($viewModel.toast)
+        .onAppear {
+            viewModel.onAppear()
+        }
     }
 }
 
@@ -80,12 +83,18 @@ private struct PreviewSignInUseCase: SignInUseCaseProtocol {
     }
 }
 
+private struct PreviewFetchUserSessionUseCase: FetchUserSessionUseCaseProtocol {
+    func execute() -> UserSession? {
+        nil
+    }
+}
+
 #Preview {
     NavigationStack {
         SignInView(
             viewModel: SignInViewModel(
                 signInUseCase: PreviewSignInUseCase(),
-                appState: AppState()
+                fetchUserSessionUseCase: PreviewFetchUserSessionUseCase()
             )
         )
         .environment(AppRouter())
