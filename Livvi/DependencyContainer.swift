@@ -44,6 +44,10 @@ final class DependencyContainer {
         repository: doorRepository
     )
 
+    private lazy var findDoorsUseCase: FindDoorsUseCaseProtocol = FindDoorsUseCase(
+        repository: doorRepository
+    )
+
     // MARK: - ViewModels
 
     func makeSignUpViewModel() -> SignUpViewModel {
@@ -55,6 +59,9 @@ final class DependencyContainer {
     }
 
     func makeDoorsListViewModel() -> DoorsListViewModel {
-        DoorsListViewModel(fetchDoorsUseCase: fetchDoorsUseCase)
+        DoorsListViewModel(
+            fetchDoorsUseCase: fetchDoorsUseCase,
+            findDoorsUseCase: findDoorsUseCase
+        )
     }
 }

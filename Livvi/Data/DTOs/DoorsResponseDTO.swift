@@ -23,3 +23,12 @@ struct DoorsResponseDTO: Decodable {
     let totalPages: Int
     let last: Bool
 }
+
+struct FindDoorsResponseDTO: Decodable {
+    let content: [DoorDTO]
+    let page: Int
+    let size: Int
+    let totalElements: Int
+    let totalPages: Int
+    let last: Bool
+}

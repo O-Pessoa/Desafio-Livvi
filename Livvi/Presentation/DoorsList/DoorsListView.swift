@@ -35,6 +35,13 @@ struct DoorsListView: View {
         }
         .toPage()
         .navigationTitle(String(localized: "doorsList.header"))
+        .searchable(
+            text: $viewModel.searchText,
+            prompt: String(localized: "doorsList.search.prompt")
+        )
+        .onChange(of: viewModel.searchText) {
+            viewModel.onSearchTextChanged()
+        }
         .toast($viewModel.toast)
         .task {
             await viewModel.loadInitialDoors()
@@ -59,11 +66,27 @@ private struct PreviewFetchDoorsUseCase: FetchDoorsUseCaseProtocol {
     }
 }
 
+private struct PreviewFindDoorsUseCase: FindDoorsUseCaseProtocol {
+    func execute(name: String, page: Int, size: Int) async throws -> PaginatedResult<Door> {
+        PaginatedResult(
+            content: [
+                Door(id: 1, serial: "ABC123", lockMac: "AA:BB:CC", name: "Main Door", address: "123 Street", latitude: -23.5, longitude: -46.6, battery: 87),
+            ],
+            page: 0,
+            size: 20,
+            totalElements: 1,
+            totalPages: 1,
+            last: true
+        )
+    }
+}
+
 #Preview {
     NavigationStack {
         DoorsListView(
             viewModel: DoorsListViewModel(
-                fetchDoorsUseCase: PreviewFetchDoorsUseCase()
+                fetchDoorsUseCase: PreviewFetchDoorsUseCase(),
+                findDoorsUseCase: PreviewFindDoorsUseCase()
             )
         )
     }

@@ -73,6 +73,23 @@
         }
       }
     },
+    "doorsList.search.prompt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search doors by name"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar portas por nome"
+          }
+        }
+      }
+    },
     "signin.button" : {
       "extractionState" : "manual",
       "localizations" : {
