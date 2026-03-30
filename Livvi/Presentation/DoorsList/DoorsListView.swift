@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct DoorsListView: View {
+    @Environment(AppRouter.self) private var router
     @State private var viewModel: DoorsListViewModel
 
     init(viewModel: DoorsListViewModel) {
@@ -19,6 +20,9 @@ struct DoorsListView: View {
             LazyVStack(spacing: 12) {
                 ForEach(viewModel.doors, id: \.id) { door in
                     DoorCardView(door: door)
+                        .onTapGesture {
+                            router.present(sheet: .DoorDetail(door))
+                        }
                         .onAppear {
                             Task {
                                 await viewModel.loadMoreDoorsIfNeeded(currentDoor: door)
@@ -82,6 +86,7 @@ private struct PreviewFindDoorsUseCase: FindDoorsUseCaseProtocol {
 }
 
 #Preview {
+    @Previewable @State var router = AppRouter()
     NavigationStack {
         DoorsListView(
             viewModel: DoorsListViewModel(
@@ -89,5 +94,17 @@ private struct PreviewFindDoorsUseCase: FindDoorsUseCaseProtocol {
                 findDoorsUseCase: PreviewFindDoorsUseCase()
             )
         )
+        .sheet(item: $router.sheet) { route in
+            switch route {
+            case .DoorDetail(let door):
+                NavigationStack {
+                    DoorDetailView(door: door)
+                }
+                .presentationDetents([.large])
+            default:
+                EmptyView()
+            }
+        }
     }
+    .environment(router)
 }

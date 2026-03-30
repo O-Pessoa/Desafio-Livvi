@@ -3,7 +3,7 @@
 //  Livvi
 //
 
-struct Door {
+struct Door: Hashable, Identifiable {
     let id: Int
     let serial: String
     let lockMac: String

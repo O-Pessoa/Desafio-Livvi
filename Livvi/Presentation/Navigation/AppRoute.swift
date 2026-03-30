@@ -10,8 +10,9 @@ enum AppRoute: Hashable, Identifiable {
     case SignUp
     case SignIn
     case DoorsList
+    case DoorDetail(Door)
     
-    var id: Self { self }
+    var id: Int { hashValue }
 }
 
 @Observable

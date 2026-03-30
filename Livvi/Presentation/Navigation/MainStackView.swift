@@ -21,7 +21,15 @@ struct MainStackView: View {
                     }
                 }
                 .sheet(item: $router.sheet) { route in
-                    // views de sheet
+                    switch route {
+                    case .DoorDetail(let door):
+                        NavigationStack {
+                            DoorDetailView(door: door)
+                        }
+                        .presentationDetents([.large])
+                    default:
+                        EmptyView()
+                    }
                 }
                 .fullScreenCover(item: $router.fullScreenCover) { route in
                     // views de fullScreenCover
