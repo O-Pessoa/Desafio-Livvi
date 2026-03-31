@@ -16,8 +16,8 @@ final class UserSessionRepository: UserSessionRepositoryProtocol {
     }
 
     func save(session: UserSession) {
-        Keychain.shared.save(key: tokenKey, value: session.accessToken)
-        Keychain.shared.save(key: emailKey, value: session.email)
+        self.keychain.save(key: tokenKey, value: session.accessToken)
+        self.keychain.save(key: emailKey, value: session.email)
     }
 
     func load() -> UserSession? {
@@ -30,7 +30,7 @@ final class UserSessionRepository: UserSessionRepositoryProtocol {
     }
 
     func clear() {
-        Keychain.shared.delete(key: tokenKey)
-        Keychain.shared.delete(key: emailKey)
+        self.keychain.delete(key: tokenKey)
+        self.keychain.delete(key: emailKey)
     }
 }
